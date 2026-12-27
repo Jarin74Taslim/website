@@ -1,1 +1,6 @@
 @import "tailwindcss";
+@theme { --color-brand: #14594a; --color-accent: #e8a33d; }
+body { @apply bg-stone-50 text-stone-800; }
+input, select { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2; }
+.btn { @apply inline-block cursor-pointer rounded-lg bg-brand px-4 py-2 font-medium text-white hover:opacity-90; }
+.card { @apply rounded-xl border border-stone-200 bg-white p-4; }

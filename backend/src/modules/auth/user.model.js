@@ -1,0 +1,70 @@
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema({
+     fullName:
+     {
+        type:String,
+        require:true,
+        trim:true,
+        minLength:3,
+        maxLength:50
+     },
+    email:
+      {
+        type:String,
+        require:true,
+        unique:true,
+        trim:true,
+        lowercase:true
+     },
+    password:
+      {
+        type:String,
+        require:true,
+        minLength:8,
+        select:false
+     },
+     profession:{
+        type:String,
+        enum:['Student', 'Job-holder','business','Others'],
+        default:'others'
+     },
+     institutionOrCompany:
+     {
+        type:String,
+        default:''
+     },
+     gender:
+     {
+         type:String,
+         enum:['male','female','any'],
+         default:'any'
+     },
+     preferredArea:{
+      type:String,
+      default:""
+     },
+     budgetMin:{
+      type:Number,
+      min:0,
+      default:0
+     },
+      budgetMax:{
+      type:Number,
+      min:0,
+      default:0
+     },
+     role:{
+      type:String,
+      enum:['user','admin'],
+      default:'user'
+     },
+     verified:{
+      type:Boolean,
+      default:false
+     }
+
+},
+{timestamps:true}
+)
+export default mongoose.model("User",userSchema)
